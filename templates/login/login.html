@@ -1,3 +1,4 @@
+<!-- templates/login/login.html -->
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,47 +6,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | ReqClub</title>
-
     <link rel="stylesheet" href="{% static 'css/login/login.css' %}">
 </head>
 <body>
-
     <div class="app-window" style="background-image: url({% static 'images/login/login_bg.jpg' %});">
-
         <div class="left-panel">
             <div class="form-wrapper">
                 <h1>Welcome Back</h1>
-
                 <form method="post" class="auth-form">
                     {% csrf_token %}
                     <input type="text" name="username" placeholder="Username" required>
                     <input type="password" name="password" placeholder="Password" required>
+                    {% if error %}<div class="auth-error">{{ error }}</div>{% endif %}
                     <button type="submit" class="auth-btn">Log in</button>
                 </form>
-
                 <div class="auth-footer">
                     Don't have an account? <a href="{% url 'register:register' %}">Sign up here</a>
                 </div>
             </div>
         </div>
-
     </div>
+    <script src="{% static 'js/login/login.js' %}"></script>
 
     <script>
-        function lockLoginScale() {
-            const appWindow = document.querySelector('.app-window');
-            if (!appWindow) return;
-
-            const scaleX = window.innerWidth / 1280;
-            const scaleY = window.innerHeight / 720;
-            const scale = Math.max(scaleX, scaleY);
-
-            appWindow.style.transform = `scale(${scale})`;
-        }
-
-        window.addEventListener('resize', lockLoginScale);
-        lockLoginScale();
+    if (localStorage.getItem('reqclub_dark_mode') === 'true') {
+        document.documentElement.classList.add('dark');
+    }
     </script>
-
 </body>
 </html>

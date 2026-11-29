@@ -1,5 +1,6 @@
+# apps/register/apps.py
 from django.apps import AppConfig
 
-
 class RegisterConfig(AppConfig):
-    name = 'apps.register'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.register"

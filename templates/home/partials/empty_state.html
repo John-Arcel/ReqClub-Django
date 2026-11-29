@@ -1,0 +1,16 @@
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-8 text-center">
+    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-[#FBBF24] flex items-center justify-center mx-auto mb-3 text-xl">
+        <i class="fa-solid fa-person-running"></i>
+    </div>
+    {% if active_tab == 'my_runs' %}
+        <h3 class="text-base font-extrabold text-slate-900">No joined or hosted runs on {{ selected_date }}</h3>
+        <p class="text-sm text-slate-500 mt-1">Join a meet or create your own run for this day.</p>
+        <div class="mt-4 flex items-center justify-center gap-3">
+            <a href="?date={{ selected_date }}&tab=meets" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-200 transition">Browse Meets</a>
+            <button type="button" onclick="openCreateRunModal()" class="px-4 py-2.5 rounded-xl bg-[#FBBF24] text-slate-900 font-bold text-xs sm:text-sm hover:bg-amber-400 transition">+ Create Run</button>
+        </div>
+    {% else %}
+        <h3 class="text-base font-extrabold text-slate-900">No runs scheduled for {{ selected_date }}</h3>
+        <p class="text-sm text-slate-500 mt-1">Be the first to host a run on this date.</p>
+    {% endif %}
+</div>

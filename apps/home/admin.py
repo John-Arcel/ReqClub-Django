@@ -1,12 +1,5 @@
-
 from django.contrib import admin
-from .models import RunningClub, RunPost
-
-
-@admin.register(RunningClub)
-class RunningClubAdmin(admin.ModelAdmin):
-    list_display = ("name", "city", "slug")
-    prepopulated_fields = {"slug": ("name",)}
+from .models import RunPost
 
 
 @admin.register(RunPost)
@@ -14,7 +7,6 @@ class RunPostAdmin(admin.ModelAdmin):
 
     list_display = (
         "title",
-        "club",
         "created_by",
         "run_type",
         "date",
@@ -24,13 +16,12 @@ class RunPostAdmin(admin.ModelAdmin):
         "max_runners",
     )
 
-    list_filter = ("date", "run_type", "club")
+    list_filter = ("date", "run_type")
 
     search_fields = (
         "title",
         "description",
         "venue_name",
-        "club__name",
         "created_by__username",
     )
 

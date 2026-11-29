@@ -1,0 +1,61 @@
+{% if form.errors %}
+    <div class="bg-rose-50 text-rose-700 p-3 rounded-xl mb-5 text-sm">
+        Please check the form and correct the errors.
+    </div>
+{% endif %}
+
+<div class="mb-5">
+    <label class="font-bold text-sm">Run Title</label>
+    {{ form.title }}
+    {{ form.title.errors }}
+</div>
+
+<div class="mb-5">
+    <label class="font-bold text-sm">Type of Run</label>
+    {{ form.run_type }}
+    {{ form.run_type.errors }}
+</div>
+
+<div class="mb-5">
+    <label class="font-bold text-sm">Description</label>
+    {{ form.description }}
+    {{ form.description.errors }}
+</div>
+
+<div class="mb-5">
+    <label class="font-bold text-sm">Meeting Location</label>
+    {{ form.venue_name }}
+    {{ form.venue_name.errors }}
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+    <div>
+        <label class="font-bold text-sm">Distance (KM)</label>
+        {{ form.route_distance_km }}
+        {{ form.route_distance_km.errors }}
+    </div>
+    <div>
+        <label class="font-bold text-sm">Target Pace</label>
+        {{ form.target_pace }}
+        {{ form.target_pace.errors }}
+    </div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+    <div>
+        <label class="font-bold text-sm">Run Date</label>
+        {{ form.date }}
+        {{ form.date.errors }}
+    </div>
+    <div>
+        <label class="font-bold text-sm">Start Time</label>
+        {{ form.start_time }}
+        {{ form.start_time.errors }}
+    </div>
+</div>
+
+<div class="mb-6">
+    <label class="font-bold text-sm">Maximum Runners</label>
+    {{ form.max_runners }}
+    {{ form.max_runners.errors }}
+</div>

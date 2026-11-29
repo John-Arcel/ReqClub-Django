@@ -1,34 +1,29 @@
-/* 1. The Outer Browser Window */
+/* Register Page Styles */
 body {
     margin: 0;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     height: 100vh;
     display: flex;
-    justify-content: center; 
-    align-items: center;    
-    background-color: #222222; 
+    justify-content: center;
+    align-items: center;
+    background-color: #222222;
 }
 
-/* 2. Your Locked Resolution Container */
 .app-window {
-    width: 1280px;  
-    height: 720px;  
+    width: 1280px;
+    height: 720px;
     background-color: #FFC074;
-    
-    /* Background image moved to HTML inline style! */
-    background-size: cover; 
-    background-position: left center; 
+    background-size: cover;
+    background-position: left center;
     background-repeat: no-repeat;
-    
     display: flex;
-    justify-content: flex-end; 
+    justify-content: flex-end;
     position: relative;
-    overflow: hidden; 
-    box-shadow: 0px 10px 30px rgba(0,0,0,0.5); 
+    overflow: hidden;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-/* 3. The Right Panel */
 .right-panel {
     width: 50%;
     height: 100%;
@@ -41,7 +36,7 @@ body {
 .form-wrapper {
     width: 100%;
     max-width: 320px;
-    text-align: center; 
+    text-align: center;
 }
 
 h1 {
@@ -55,11 +50,12 @@ h1 {
 .auth-form {
     display: flex;
     flex-direction: column;
-    gap: 15px; 
+    gap: 15px;
 }
 
-.auth-form label, .helptext {
-    display: none; 
+.auth-form label,
+.helptext {
+    display: none;
 }
 
 .auth-form input {
@@ -68,7 +64,7 @@ h1 {
     border: none;
     background-color: #FFFFFF;
     font-size: 14px;
-    text-align: center; 
+    text-align: center;
     box-sizing: border-box;
     outline: none;
     border-radius: 30px;
@@ -81,7 +77,7 @@ h1 {
 .auth-btn {
     width: 100%;
     padding: 14px;
-    background-color: #7B72FF; 
+    background-color: #7B72FF;
     color: #1A1A1A;
     border: none;
     font-size: 16px;
@@ -108,11 +104,9 @@ h1 {
     text-decoration: none;
 }
 
-.errorlist {
+.auth-error {
     color: #d93025;
-    font-size: 12px;
-    margin: -8px 0 0 0;
-    padding: 0;
-    list-style-type: none;
+    font-size: 14px;
     font-weight: bold;
+    margin-bottom: 10px;
 }

@@ -1,0 +1,213 @@
+/* Global Dark Mode Stylesheet — applies across all ReqClub pages when <html class="dark"> is active */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark body,
+html.dark body.bg-slate-100 {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+}
+
+/* Headers, Navbars, Cards, & Surfaces */
+html.dark header,
+html.dark header nav,
+html.dark nav,
+html.dark .navbar,
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .modal-panel,
+html.dark .modal-sticky-header {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+html.dark .icon-btn {
+    color: #cbd5e1 !important;
+}
+
+html.dark .icon-btn:hover {
+    color: #fcd34d !important;
+    background-color: #334155 !important;
+}
+
+html.dark .logout-btn {
+    background-color: rgba(244, 63, 94, 0.18) !important;
+    color: #fda4af !important;
+}
+
+html.dark .logout-btn:hover {
+    background-color: rgba(244, 63, 94, 0.28) !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/50 {
+    background-color: #0f172a !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/60 {
+    background-color: #334155 !important;
+}
+
+html.dark .bg-slate-200 {
+    background-color: #475569 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/70 {
+    background-color: rgba(251, 191, 36, 0.14) !important;
+}
+
+html.dark .bg-amber-100 {
+    background-color: rgba(251, 191, 36, 0.2) !important;
+}
+
+html.dark .bg-rose-50 {
+    background-color: rgba(244, 63, 94, 0.16) !important;
+}
+
+html.dark .bg-rose-100 {
+    background-color: rgba(244, 63, 94, 0.22) !important;
+}
+
+/* Text Colors */
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+    color: #f8fafc !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+    color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+html.dark .text-slate-300 {
+    color: #475569 !important;
+}
+
+html.dark .text-indigo-600 {
+    color: #818cf8 !important;
+}
+
+html.dark .border-indigo-600 {
+    border-color: #818cf8 !important;
+}
+
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+    color: #fcd34d !important;
+}
+
+html.dark .text-rose-600,
+html.dark .text-rose-700,
+html.dark .text-rose-800 {
+    color: #fda4af !important;
+}
+
+/* Keep primary amber buttons & badges crisp */
+html.dark .bg-\[\#FBBF24\] {
+    background-color: #FBBF24 !important;
+}
+
+html.dark .bg-\[\#FBBF24\].text-slate-900,
+html.dark button.bg-\[\#FBBF24\],
+html.dark a.bg-\[\#FBBF24\] {
+    color: #0f172a !important;
+}
+
+html.dark .bg-\[\#FBBF24\].text-white {
+    color: #ffffff !important;
+}
+
+html.dark .bg-slate-900 {
+    background-color: #FBBF24 !important;
+    color: #0f172a !important;
+}
+
+/* Borders & Dividers */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-200\/60,
+html.dark .divide-slate-100 > * {
+    border-color: #334155 !important;
+}
+
+html.dark .border-amber-200,
+html.dark .border-amber-200\/80,
+html.dark .border-amber-200\/60 {
+    border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html.dark .border-rose-200 {
+    border-color: rgba(244, 63, 94, 0.35) !important;
+}
+
+/* Form Inputs & Controls */
+html.dark .form-input,
+html.dark input:not([type="checkbox"]):not([type="file"]):not([type="hidden"]),
+html.dark textarea,
+html.dark select {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b !important;
+}
+
+html.dark #searchInput {
+    background-color: transparent !important;
+    border: none !important;
+    color: #f8fafc !important;
+}
+
+/* Hover States */
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/80:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-100\/60:hover,
+html.dark .hover\:bg-slate-200:hover {
+    background-color: #334155 !important;
+}
+
+html.dark .hover\:text-slate-900:hover,
+html.dark .hover\:text-slate-800:hover {
+    color: #ffffff !important;
+}
+
+/* Auth Pages (Login / Register) */
+html.dark .app-window {
+    filter: brightness(0.92);
+}
+
+html.dark .form-wrapper h1 {
+    color: #f8fafc !important;
+}
+
+html.dark .auth-form input {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+}
+
+html.dark .auth-footer {
+    color: #e2e8f0 !important;
+}
+
+/* Modal Backdrop */
+html.dark .modal-backdrop {
+    background-color: rgba(2, 6, 23, 0.72) !important;
+}
