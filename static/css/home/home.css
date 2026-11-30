@@ -32,3 +32,28 @@ body {
     border: none;
     cursor: pointer;
 }
+
+/* Run Post Card Map Preview */
+.run-card-map-wrap .leaflet-container {
+    z-index: 1;
+    background: #e2e8f0;
+}
+
+.run-card-fallback-map {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+.reqclub-card-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    font-size: 28px;
+    filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.45));
+}
+.run-card-map-wrap {
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+}

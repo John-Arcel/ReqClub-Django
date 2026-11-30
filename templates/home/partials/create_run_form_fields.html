@@ -1,61 +1,267 @@
 {% if form.errors %}
-    <div class="bg-rose-50 text-rose-700 p-3 rounded-xl mb-5 text-sm">
-        Please check the form and correct the errors.
+    <div class="bg-rose-50 border border-rose-200 text-rose-700 p-3.5 rounded-xl mb-5 text-sm font-medium flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
+        <span>Please check the highlighted fields below before publishing.</span>
     </div>
 {% endif %}
 
-<div class="mb-5">
-    <label class="font-bold text-sm">Run Title</label>
-    {{ form.title }}
-    {{ form.title.errors }}
-</div>
+<div class="space-y-5">
+    <!-- SECTION 1: RUN DETAILS & TYPE -->
+    <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-400">
+            <i class="fa-solid fa-pen-to-square text-[#FBBF24]"></i>
+            <span>Run Details</span>
+        </div>
 
-<div class="mb-5">
-    <label class="font-bold text-sm">Type of Run</label>
-    {{ form.run_type }}
-    {{ form.run_type.errors }}
-</div>
+        <!-- RUN TITLE -->
+        <div>
+            <label for="runTitleInput" class="font-bold text-sm text-slate-800">Run Title</label>
+            <input id="runTitleInput"
+                   type="text"
+                   name="title"
+                   value="{{ form.title.value|default_if_none:'' }}"
+                   placeholder="e.g. Sunday Sunrise 5K"
+                   class="form-input"
+                   required>
+            {{ form.title.errors }}
+        </div>
 
-<div class="mb-5">
-    <label class="font-bold text-sm">Description</label>
-    {{ form.description }}
-    {{ form.description.errors }}
-</div>
+        <!-- RUN TYPE ICON CARDS -->
+        <div>
+            <div class="flex items-center justify-between mb-2">
+                <label class="font-bold text-sm text-slate-800">Type of Run</label>
+                <span class="text-[11px] text-slate-400 font-medium">Choose a style</span>
+            </div>
 
-<div class="mb-5">
-    <label class="font-bold text-sm">Meeting Location</label>
-    {{ form.venue_name }}
-    {{ form.venue_name.errors }}
-</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <label class="block cursor-pointer">
+                    <input type="radio" name="run_type" value="Social" class="run-type-radio peer sr-only"
+                           {% if form.run_type.value == 'Social' or not form.run_type.value %}checked{% endif %}>
+                    <div class="run-type-card flex items-center gap-2.5 p-2.5 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 peer-checked:border-[#FBBF24] peer-checked:bg-amber-50 transition">
+                        <span class="run-type-icon w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-people-group text-sm text-[#FBBF24]"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-extrabold text-slate-900 truncate">Social</span>
+                            <span class="block text-[10px] text-slate-400 font-medium truncate">Easy chatty pace</span>
+                        </div>
+                    </div>
+                </label>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-    <div>
-        <label class="font-bold text-sm">Distance (KM)</label>
-        {{ form.route_distance_km }}
-        {{ form.route_distance_km.errors }}
+                <label class="block cursor-pointer">
+                    <input type="radio" name="run_type" value="Training" class="run-type-radio peer sr-only"
+                           {% if form.run_type.value == 'Training' %}checked{% endif %}>
+                    <div class="run-type-card flex items-center gap-2.5 p-2.5 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 peer-checked:border-[#FBBF24] peer-checked:bg-amber-50 transition">
+                        <span class="run-type-icon w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-dumbbell text-sm text-[#FBBF24]"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-extrabold text-slate-900 truncate">Training</span>
+                            <span class="block text-[10px] text-slate-400 font-medium truncate">Structured drills</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="block cursor-pointer">
+                    <input type="radio" name="run_type" value="Tempo" class="run-type-radio peer sr-only"
+                           {% if form.run_type.value == 'Tempo' %}checked{% endif %}>
+                    <div class="run-type-card flex items-center gap-2.5 p-2.5 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 peer-checked:border-[#FBBF24] peer-checked:bg-amber-50 transition">
+                        <span class="run-type-icon w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-gauge-high text-sm text-[#FBBF24]"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-extrabold text-slate-900 truncate">Tempo</span>
+                            <span class="block text-[10px] text-slate-400 font-medium truncate">Sustained effort</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="block cursor-pointer">
+                    <input type="radio" name="run_type" value="Long Run" class="run-type-radio peer sr-only"
+                           {% if form.run_type.value == 'Long Run' %}checked{% endif %}>
+                    <div class="run-type-card flex items-center gap-2.5 p-2.5 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 peer-checked:border-[#FBBF24] peer-checked:bg-amber-50 transition">
+                        <span class="run-type-icon w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-route text-sm text-[#FBBF24]"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-extrabold text-slate-900 truncate">Long Run</span>
+                            <span class="block text-[10px] text-slate-400 font-medium truncate">Endurance miles</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="block cursor-pointer">
+                    <input type="radio" name="run_type" value="Intervals" class="run-type-radio peer sr-only"
+                           {% if form.run_type.value == 'Intervals' %}checked{% endif %}>
+                    <div class="run-type-card flex items-center gap-2.5 p-2.5 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 peer-checked:border-[#FBBF24] peer-checked:bg-amber-50 transition">
+                        <span class="run-type-icon w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-bolt text-sm text-[#FBBF24]"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-extrabold text-slate-900 truncate">Intervals</span>
+                            <span class="block text-[10px] text-slate-400 font-medium truncate">Speed repeats</span>
+                        </div>
+                    </div>
+                </label>
+
+                <label class="block cursor-pointer">
+                    <input type="radio" name="run_type" value="Race" class="run-type-radio peer sr-only"
+                           {% if form.run_type.value == 'Race' %}checked{% endif %}>
+                    <div class="run-type-card flex items-center gap-2.5 p-2.5 border border-slate-200 rounded-xl bg-white hover:bg-slate-50 peer-checked:border-[#FBBF24] peer-checked:bg-amber-50 transition">
+                        <span class="run-type-icon w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-trophy text-sm text-[#FBBF24]"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-xs font-extrabold text-slate-900 truncate">Race</span>
+                            <span class="block text-[10px] text-slate-400 font-medium truncate">Goal event prep</span>
+                        </div>
+                    </div>
+                </label>
+            </div>
+            {{ form.run_type.errors }}
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div>
+            <label for="runDescriptionInput" class="font-bold text-sm text-slate-800">Description</label>
+            <textarea id="runDescriptionInput"
+                      name="description"
+                      rows="3"
+                      placeholder="Share pace notes, hydration stops, or meetup tips..."
+                      class="form-input resize-none">{{ form.description.value|default_if_none:'' }}</textarea>
+            {{ form.description.errors }}
+        </div>
     </div>
-    <div>
-        <label class="font-bold text-sm">Target Pace</label>
-        {{ form.target_pace }}
-        {{ form.target_pace.errors }}
-    </div>
-</div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-    <div>
-        <label class="font-bold text-sm">Run Date</label>
-        {{ form.date }}
-        {{ form.date.errors }}
-    </div>
-    <div>
-        <label class="font-bold text-sm">Start Time</label>
-        {{ form.start_time }}
-        {{ form.start_time.errors }}
-    </div>
-</div>
+    <!-- SECTION 2: MEETING LOCATION & INTERACTIVE MAP PIN -->
+    <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                <i class="fa-solid fa-map-pin text-[#FBBF24]"></i>
+                <span>Meeting Spot</span>
+            </div>
 
-<div class="mb-6">
-    <label class="font-bold text-sm">Maximum Runners</label>
-    {{ form.max_runners }}
-    {{ form.max_runners.errors }}
+            <button id="runLocateMeBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition shadow-sm">
+                <i class="fa-solid fa-location-crosshairs text-[#FBBF24]"></i>
+                <span>Use My Location</span>
+            </button>
+        </div>
+
+        <div>
+            <label for="runVenueInput" class="font-bold text-sm text-slate-800">Meeting Location Name / Address</label>
+            <input id="runVenueInput"
+                   type="text"
+                   name="venue_name"
+                   value="{{ form.venue_name.value|default_if_none:'' }}"
+                   placeholder="Search below, click the map to pin, or type a meeting spot"
+                   class="form-input"
+                   required>
+            <input id="runLatitudeInput" type="hidden" name="latitude" value="{{ form.latitude.value|default_if_none:'' }}">
+            <input id="runLongitudeInput" type="hidden" name="longitude" value="{{ form.longitude.value|default_if_none:'' }}">
+            {{ form.venue_name.errors }}
+        </div>
+
+        <div class="map-picker-shell">
+            <div class="p-2.5 bg-white border-b border-slate-200/80 flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                    <input id="runMapSearchInput"
+                           type="text"
+                           placeholder="Search park, street, or landmark..."
+                           class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 bg-slate-50 focus:outline-none focus:border-[#FBBF24]">
+                    <button id="runMapSearchBtn"
+                            type="button"
+                            class="px-3.5 py-2 rounded-xl bg-[#FBBF24] text-slate-900 font-bold text-xs hover:bg-amber-400 transition flex-shrink-0">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i>Find
+                    </button>
+                </div>
+
+                <div id="runMapSearchResults" class="map-search-results hidden rounded-xl border border-slate-200"></div>
+
+                <div class="flex items-center justify-between gap-2 px-1">
+                    <span id="runPinStatus" class="text-[11px] font-semibold text-slate-500 truncate">
+                        {% if form.latitude.value and form.longitude.value %}
+                            Pinned: {{ form.latitude.value }}, {{ form.longitude.value }}
+                        {% else %}
+                            Click anywhere on the map or drag the pin to mark your exact meetup spot
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            <div id="runLocationMap" style="height: 240px;"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: METRICS & SCHEDULE -->
+    <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-400">
+            <i class="fa-solid fa-calendar-check text-[#FBBF24]"></i>
+            <span>Pace & Schedule</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+                <label for="runDistanceInput" class="font-bold text-sm text-slate-800">Distance (KM)</label>
+                <input id="runDistanceInput"
+                       type="number"
+                       name="route_distance_km"
+                       value="{{ form.route_distance_km.value|default_if_none:'' }}"
+                       step="0.1"
+                       min="0.1"
+                       placeholder="5.0"
+                       class="form-input"
+                       required>
+                {{ form.route_distance_km.errors }}
+            </div>
+
+            <div>
+                <label for="runPaceInput" class="font-bold text-sm text-slate-800">Target Pace</label>
+                <input id="runPaceInput"
+                       type="text"
+                       name="target_pace"
+                       value="{{ form.target_pace.value|default_if_none:'6:00/km' }}"
+                       placeholder="e.g. 6:30/km"
+                       class="form-input"
+                       required>
+                {{ form.target_pace.errors }}
+            </div>
+
+            <div>
+                <label for="runMaxRunnersInput" class="font-bold text-sm text-slate-800">Max Runners</label>
+                <input id="runMaxRunnersInput"
+                       type="number"
+                       name="max_runners"
+                       value="{{ form.max_runners.value|default_if_none:'20' }}"
+                       min="1"
+                       class="form-input"
+                       required>
+                {{ form.max_runners.errors }}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+                <label for="runDateInput" class="font-bold text-sm text-slate-800">Run Date</label>
+                <input id="runDateInput"
+                       type="date"
+                       name="date"
+                       value="{{ form.date.value|date:'Y-m-d'|default_if_none:form.date.value|default_if_none:'' }}"
+                       class="form-input"
+                       required>
+                {{ form.date.errors }}
+            </div>
+
+            <div>
+                <label for="runStartTimeInput" class="font-bold text-sm text-slate-800">Start Time</label>
+                <input id="runStartTimeInput"
+                       type="time"
+                       name="start_time"
+                       value="{{ form.start_time.value|time:'H:i'|default_if_none:form.start_time.value|default_if_none:'' }}"
+                       class="form-input"
+                       required>
+                {{ form.start_time.errors }}
+            </div>
+        </div>
+    </div>
 </div>

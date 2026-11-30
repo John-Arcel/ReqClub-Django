@@ -1,7 +1,7 @@
 /* Decoupled Modal & Form Styles for Home Slice */
 .modal-backdrop {
-    background-color: rgba(15, 23, 42, 0.5);
-    backdrop-filter: blur(4px);
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(5px);
 }
 
 .modal-backdrop.hidden {
@@ -16,23 +16,105 @@
 .modal-sticky-header {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 20;
 }
 
 .form-input {
     width: 100%;
-    padding: 12px;
+    padding: 11px 13px;
     border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    border-radius: 12px;
     background: #ffffff;
     margin-top: 6px;
     outline: none;
+    font-size: 14px;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .form-input:focus {
     border-color: #FBBF24;
-    box-shadow: 0 0 0 2px #fef3c7;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+}
+
+/* Interactive Run Type Selector Cards */
+.run-type-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.run-type-card:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.run-type-radio:checked + .run-type-card {
+    border-color: #FBBF24;
+    background: #fffbeb;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+}
+
+.run-type-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #475569;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.run-type-radio:checked + .run-type-card .run-type-icon,
+.run-type-radio:checked + .run-type-card .run-type-icon i {
+    background: #FBBF24;
+    color: #0f172a !important;
+}
+
+/* Map Location Picker Container (explicit height for Leaflet) */
+.map-picker-shell {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+#runLocationMap {
+    width: 100%;
+    height: 240px;
+    z-index: 1;
+}
+
+.map-search-results {
+    max-height: 180px;
+    overflow-y: auto;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.map-search-result-btn {
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #334155;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.15s ease;
+}
+
+.map-search-result-btn:hover {
+    background-color: #fffbeb;
 }
 
 .errorlist {
@@ -41,4 +123,13 @@
     margin-top: 5px;
     list-style: none;
     padding-left: 0;
+}
+
+.map-picker-shell {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8fafc;
 }

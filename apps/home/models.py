@@ -54,3 +54,20 @@ class RunPost(models.Model):
     @property
     def is_full(self):
         return self.spots_taken >= self.max_runners
+
+    RUN_TYPE_ICONS = {
+        'Social': 'fa-solid fa-people-group',
+        'Training': 'fa-solid fa-dumbbell',
+        'Tempo': 'fa-solid fa-gauge-high',
+        'Long Run': 'fa-solid fa-route',
+        'Intervals': 'fa-solid fa-bolt',
+        'Race': 'fa-solid fa-trophy',
+    }
+
+    # Inside class RunPost(models.Model):
+    latitude = models.FloatField(null=True, blank=True)
+    longitude = models.FloatField(null=True, blank=True)
+
+    @property
+    def run_type_icon(self):
+        return RUN_TYPE_ICONS.get(self.run_type, 'fa-solid fa-person-running')

@@ -10,4 +10,10 @@ function toggleTimeSlot(slotId, chevronId) {
     if (chevron) {
         chevron.classList.toggle('rotate-180');
     }
+
+    if (!slot.classList.contains('hidden') && typeof window.refreshRunCardMaps === 'function') {
+        requestAnimationFrame(function () {
+            window.refreshRunCardMaps();
+        });
+    }
 }

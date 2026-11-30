@@ -1,40 +1,47 @@
 <div id="createRunModal"
      onclick="if (event.target === this) closeCreateRunModal()"
-     style="display: {% if open_create_modal %}flex{% else %}none{% endif %};"
-     class="modal-backdrop {% if not open_create_modal %}hidden {% endif %}fixed inset-0 z-50 items-center justify-center p-4">
+     class="modal-backdrop {% if not open_create_modal %}hidden {% endif %}fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
 
-    <div class="modal-panel bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200">
+    <div class="modal-panel bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200">
 
-        <div class="modal-sticky-header bg-white px-5 sm:px-7 py-4 border-b border-slate-100 flex items-center justify-between">
-            <div>
-                <h2 class="text-xl font-extrabold text-slate-900">Create a Run</h2>
-                <p class="text-xs sm:text-sm text-slate-500">
-                    Bring runners together and organize a meetup.
-                </p>
+        <!-- STICKY MODAL HEADER -->
+        <div class="modal-sticky-header bg-white px-5 sm:px-7 py-4 border-b border-slate-100 rounded-t-2xl flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 text-[#FBBF24] flex items-center justify-center text-lg shadow-sm flex-shrink-0">
+                    <i class="fa-solid fa-person-running"></i>
+                </span>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Create a Run</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Pick a run type, pin the meeting spot on the map, and invite runners.
+                    </p>
+                </div>
             </div>
 
             <button type="button"
                     onclick="closeCreateRunModal()"
                     aria-label="Close modal"
-                    class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 flex items-center justify-center transition">
+                    class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 flex items-center justify-center transition flex-shrink-0">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <form method="POST" action="{% url 'home:create_run' %}" class="p-5 sm:p-7">
+        <!-- MODAL FORM -->
+        <form method="POST" action="{% url 'home:create_run' %}" class="p-5 sm:p-6">
             {% csrf_token %}
             {% include 'home/partials/create_run_form_fields.html' %}
 
-            <div class="flex gap-3">
+            <!-- ACTION BUTTONS -->
+            <div class="flex gap-3 mt-6 pt-4 border-t border-slate-100">
                 <button type="button"
                         onclick="closeCreateRunModal()"
-                        class="flex-1 text-center py-3 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 transition">
+                        class="flex-1 text-center py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">
                     Cancel
                 </button>
 
                 <button type="submit"
-                        class="flex-1 py-3 rounded-xl bg-[#FBBF24] text-slate-900 font-bold hover:bg-amber-400 transition">
-                    <i class="fa-solid fa-paper-plane mr-1"></i>
+                        class="flex-1 py-3 rounded-xl bg-[#FBBF24] text-slate-900 font-bold text-sm shadow-sm hover:bg-amber-400 transition">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i>
                     Publish Run
                 </button>
             </div>

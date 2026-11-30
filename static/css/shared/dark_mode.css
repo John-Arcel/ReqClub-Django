@@ -174,13 +174,16 @@ html.dark #searchInput {
     color: #f8fafc !important;
 }
 
+
 /* Hover States */
 html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/70:hover,
 html.dark .hover\:bg-slate-50\/80:hover,
 html.dark .hover\:bg-slate-100:hover,
 html.dark .hover\:bg-slate-100\/60:hover,
-html.dark .hover\:bg-slate-200:hover {
-    background-color: #334155 !important;
+html.dark .hover\:bg-slate-200:hover,
+html.dark .run-post-card:hover {
+    background-color: #273449 !important;
 }
 
 html.dark .hover\:text-slate-900:hover,
@@ -207,7 +210,75 @@ html.dark .auth-footer {
     color: #e2e8f0 !important;
 }
 
-/* Modal Backdrop */
+/* Modal Backdrop & Create Run Upgrades */
 html.dark .modal-backdrop {
     background-color: rgba(2, 6, 23, 0.72) !important;
 }
+
+html.dark .run-type-card {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html.dark .run-type-card:hover {
+    background-color: #1e293b !important;
+    border-color: #475569 !important;
+}
+
+html.dark .run-type-radio:checked + .run-type-card .run-type-icon,
+html.dark .run-type-radio:checked + .run-type-card .run-type-icon i {
+    background-color: #FBBF24 !important;
+    color: #0f172a !important;
+}
+
+html.dark .run-type-icon {
+    background-color: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+html.dark .run-type-radio:checked + .run-type-card .run-type-icon {
+    background-color: #FBBF24 !important;
+    color: #0f172a !important;
+}
+
+html.dark .map-picker-shell {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+html.dark .map-search-results {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+html.dark .map-search-result-btn {
+    color: #cbd5e1 !important;
+    border-color: #1e293b !important;
+}
+
+html.dark .map-search-result-btn:hover {
+    background-color: #334155 !important;
+}
+
+html.dark #runLocationMap .leaflet-tile-pane,
+html.dark .run-card-map .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+html.dark .run-card-map-wrap,
+html.dark .run-card-map-wrap .leaflet-container {
+    background-color: #0f172a !important;
+}
+
+html.dark .run-card-host-pill {
+    background-color: rgba(15, 23, 42, 0.9) !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html.dark .run-card-type-badge {
+    background-color: rgba(251, 191, 36, 0.14) !important;
+    border-color: rgba(251, 191, 36, 0.35) !important;
+}
+

@@ -1,63 +1,115 @@
+{% with host_name=post.created_by.display_name|default:post.created_by.username %}
 <article data-modal-id="runDetailModal-{{ post.id }}"
          onclick="openRunDetailModal(this.dataset.modalId)"
-         class="cursor-pointer p-4 sm:px-6 sm:py-5 hover:bg-slate-50/80 transition flex items-center justify-between gap-4">
+         class="run-post-card cursor-pointer overflow-hidden hover:bg-slate-50/70 transition">
 
-    <div class="flex items-start gap-3.5 sm:gap-4 min-w-0 flex-1">
-        {% if post.created_by and post.created_by.profile.profile_image %}
-            <img src="{{ post.created_by.profile.profile_image.url }}"
-                 alt="{{ post.created_by.profile.full_name|default:post.created_by.username }}"
-                 class="w-12 h-12 rounded-full object-cover flex-shrink-0 mt-0.5 shadow-sm border border-slate-200">
+    <!-- TOP: PINNED MAP BANNER + TOP-LEFT HOST OVERLAY -->
+    <div class="run-card-map-wrap relative isolate z-0 h-44 sm:h-48 w-full overflow-hidden border-b border-slate-100 bg-slate-100">
+        {% if post.latitude and post.longitude %}
+            <div class="run-card-map w-full h-full pointer-events-none"
+                 data-lat="{{ post.latitude }}"
+                 data-lng="{{ post.longitude }}"></div>
         {% else %}
-            <div class="w-12 h-12 rounded-full {% if post.created_by == user %}bg-[#FBBF24] text-slate-900{% else %}bg-amber-500 text-white{% endif %} flex items-center justify-center font-extrabold text-base flex-shrink-0 mt-0.5 shadow-sm">
-                {% if post.created_by %}{{ post.created_by.profile.full_name|default:post.created_by.username|slice:":1"|upper }}{% else %}R{% endif %}
+            <div class="run-card-fallback-map w-full h-full flex flex-col items-center justify-center px-4 text-center">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-[#FBBF24] border border-amber-200/80 flex items-center justify-center text-base shadow-sm mb-1.5">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <p class="text-xs font-bold text-slate-600 truncate max-w-xs">{{ post.venue_name }}</p>
+                <p class="text-[11px] text-slate-400 font-medium">No map pin coordinates set</p>
             </div>
         {% endif %}
 
-        <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold tracking-wide text-slate-500 truncate">
-                Host: <span class="text-slate-800 font-bold">{% if post.created_by %}{{ post.created_by.profile.full_name|default:post.created_by.username }}{% else %}Runner{% endif %}</span>
-            </p>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate mt-0.5">{{ post.title }}</h3>
-            {% if post.description %}
-                <p class="text-sm text-slate-500 mt-1 line-clamp-2">{{ post.description }}</p>
+        <!-- TOP-LEFT HOST PFP & NAME -->
+        <div class="run-card-host-pill absolute top-3 left-3 z-[650] inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-md max-w-[calc(100%-24px)]">
+            {% if post.created_by.profile_image_url %}
+                <img src="{{ post.created_by.profile_image_url }}"
+                     alt="{{ host_name }}"
+                     class="w-7 h-7 rounded-full object-cover flex-shrink-0 border border-slate-200">
+            {% else %}
+                <div class="w-7 h-7 rounded-full {% if post.created_by == user %}bg-[#FBBF24] text-slate-900{% else %}bg-amber-500 text-white{% endif %} flex items-center justify-center font-extrabold text-xs flex-shrink-0">
+                    {{ host_name|slice:":1"|upper }}
+                </div>
             {% endif %}
-            <div class="flex flex-wrap items-center gap-2 mt-2 text-xs sm:text-sm text-slate-600">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-xs">{{ post.run_type }}</span>
-                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-semibold text-xs border border-amber-200/60">{{ post.target_pace }}</span>
-                <span class="flex items-center gap-1 text-slate-500 truncate max-w-[220px] sm:max-w-xs font-medium">
-                    <i class="fa-solid fa-location-dot text-slate-700 text-xs"></i>
-                    <span class="truncate">{{ post.venue_name }}</span>
-                </span>
-            </div>
+
+            <span class="text-xs font-semibold text-slate-500 truncate">
+                Host: <strong class="font-extrabold text-slate-900">{{ host_name }}</strong>
+            </span>
         </div>
     </div>
 
-    <div class="flex items-center gap-3 flex-shrink-0">
-        <div class="flex flex-col items-center justify-center text-right min-w-[64px]">
-            <i class="fa-solid fa-shoe-prints text-slate-700 text-lg mb-1 -rotate-45"></i>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold tracking-tight shadow-sm {% if post.is_full %}bg-rose-100 text-rose-800{% else %}bg-[#FBBF24] text-slate-900{% endif %}">
-                {{ post.spots_taken }}/{{ post.max_runners }}
-            </span>
-            <span class="text-xs font-semibold text-slate-400 mt-1">{{ post.route_distance_km }}km</span>
+    <!-- BOTTOM: TITLE + PACE + DISTANCE (INLINE), LOCATION BELOW & RUN TYPE + ACTION (RIGHT) -->
+    <div class="px-4 py-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4">
+
+        <!-- LEFT SIDE: TITLE + PACE + DISTANCE INLINE, LOCATION BELOW -->
+        <div class="min-w-0 flex-1 space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate max-w-full">
+                    {{ post.title }}
+                </h3>
+
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/80 font-extrabold text-xs sm:text-sm shadow-sm">
+                        <i class="fa-solid fa-stopwatch text-xs text-[#FBBF24]"></i>
+                        <span>{{ post.target_pace }}</span>
+                    </span>
+
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 font-extrabold text-xs sm:text-sm shadow-sm">
+                        <i class="fa-solid fa-route text-xs text-[#FBBF24]"></i>
+                        <span>{{ post.route_distance_km }} km</span>
+                    </span>
+                </div>
+            </div>
+
+            <p class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-500 font-medium truncate">
+                <i class="fa-solid fa-location-dot text-[#FBBF24] text-xs flex-shrink-0"></i>
+                <span class="truncate">{{ post.venue_name }}</span>
+            </p>
         </div>
 
-        {% if user.is_authenticated %}
-            {% if post.created_by == user %}
-                <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
-                    <i class="fa-solid fa-crown mr-1 text-amber-600"></i>Host
+        <!-- RIGHT SIDE: RUN TYPE ICON + JOINED COUNT PILL & ACTION BUTTON -->
+        <div class="flex items-center gap-3 flex-shrink-0">
+            <div class="flex flex-col items-center justify-center min-w-[58px]" title="{{ post.run_type }}">
+                <span class="run-card-type-badge w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-[#FBBF24] shadow-sm">
+                    <i class="{% if post.run_type == 'Social' %}fa-solid fa-people-group{% elif post.run_type == 'Training' %}fa-solid fa-dumbbell{% elif post.run_type == 'Tempo' %}fa-solid fa-gauge-high{% elif post.run_type == 'Long Run' %}fa-solid fa-route{% elif post.run_type == 'Intervals' %}fa-solid fa-bolt{% elif post.run_type == 'Race' %}fa-solid fa-trophy{% else %}fa-solid fa-person-running{% endif %} text-base"></i>
                 </span>
-            {% else %}
-                <form method="POST" action="{% url 'home:toggle_join_run' post.id %}" onclick="event.stopPropagation()">
-                    {% csrf_token %}
-                    {% if user in post.participants.all %}
-                        <button type="submit" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-rose-100 hover:text-rose-700 transition">Joined</button>
-                    {% elif post.is_full %}
-                        <button type="button" disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-400 cursor-not-allowed">Full</button>
-                    {% else %}
-                        <button type="submit" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-[#e0a81e] transition">Join</button>
-                    {% endif %}
-                </form>
+
+                <span class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-tight shadow-sm
+                             {% if post.is_full %}bg-rose-100 text-rose-800{% else %}bg-[#FBBF24] text-slate-900{% endif %}">
+                    {{ post.spots_taken }}/{{ post.max_runners }}
+                </span>
+            </div>
+
+            {% if user.is_authenticated %}
+                {% if post.created_by == user %}
+                    <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 border border-amber-200">
+                        <i class="fa-solid fa-crown mr-1 text-amber-600"></i>Host
+                    </span>
+                {% else %}
+                    <form method="POST"
+                          action="{% url 'home:toggle_join_run' post.id %}"
+                          onclick="event.stopPropagation()">
+                        {% csrf_token %}
+                        {% if user in post.participants.all %}
+                            <button type="submit"
+                                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 text-slate-700 hover:bg-rose-100 hover:text-rose-700 transition">
+                                Joined
+                            </button>
+                        {% elif post.is_full %}
+                            <button type="button" disabled
+                                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-400 cursor-not-allowed">
+                                Full
+                            </button>
+                        {% else %}
+                            <button type="submit"
+                                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-[#e0a81e] transition">
+                                Join
+                            </button>
+                        {% endif %}
+                    </form>
+                {% endif %}
             {% endif %}
-        {% endif %}
+        </div>
+
     </div>
 </article>
+{% endwith %}

@@ -89,5 +89,5 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 LOGIN_URL = "login:login"
-LOGIN_REDIRECT_URL = "home:home"
+LOGIN_REDIRECT_URL = "home:dashboard"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
