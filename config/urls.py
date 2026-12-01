@@ -1,11 +1,11 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.shortcuts import redirect
 from django.urls import include, path
-from django.views.generic import RedirectView
 
 urlpatterns = [
-    path("", RedirectView.as_view(url="/home/", permanent=False)),
+    path("", lambda request: redirect("home:dashboard")),
     path("admin/", admin.site.urls),
     path("login/", include("apps.login.urls")),
     path("register/", include("apps.register.urls")),

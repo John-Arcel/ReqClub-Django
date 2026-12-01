@@ -1,4 +1,3 @@
-{% with host_name=post.created_by.display_name|default:post.created_by.username %}
 <article data-modal-id="runDetailModal-{{ post.id }}"
          onclick="openRunDetailModal(this.dataset.modalId)"
          class="run-post-card cursor-pointer overflow-hidden hover:bg-slate-50/70 transition">
@@ -21,18 +20,18 @@
 
         <!-- TOP-LEFT HOST PFP & NAME -->
         <div class="run-card-host-pill absolute top-3 left-3 z-[650] inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-md max-w-[calc(100%-24px)]">
-            {% if post.created_by.profile_image_url %}
-                <img src="{{ post.created_by.profile_image_url }}"
-                     alt="{{ host_name }}"
+            {% if post.created_by.profile.profile_image %}
+                <img src="{{ post.created_by.profile.profile_image.url }}"
+                     alt="{{ post.created_by.profile.full_name|default:post.created_by.username }}"
                      class="w-7 h-7 rounded-full object-cover flex-shrink-0 border border-slate-200">
             {% else %}
                 <div class="w-7 h-7 rounded-full {% if post.created_by == user %}bg-[#FBBF24] text-slate-900{% else %}bg-amber-500 text-white{% endif %} flex items-center justify-center font-extrabold text-xs flex-shrink-0">
-                    {{ host_name|slice:":1"|upper }}
+                    {{ post.created_by.profile.full_name|default:post.created_by.username|slice:":1"|upper }}
                 </div>
             {% endif %}
 
             <span class="text-xs font-semibold text-slate-500 truncate">
-                Host: <strong class="font-extrabold text-slate-900">{{ host_name }}</strong>
+                Host: <strong class="font-extrabold text-slate-900">{{ post.created_by.profile.full_name|default:post.created_by.username }}</strong>
             </span>
         </div>
     </div>
@@ -112,4 +111,3 @@
 
     </div>
 </article>
-{% endwith %}
