@@ -282,3 +282,6 @@ html.dark .run-card-type-badge {
     border-color: rgba(251, 191, 36, 0.35) !important;
 }
 
+html.dark .profile-camera-badge {
+    border-color: #1e293b !important;
+}
